@@ -20,7 +20,7 @@
 <h1>Base64 · URL · HTML 엔티티 인코더/디코더</h1>
 <p class="lead">방식을 고르고 입력하면 즉시 변환됩니다. 한글과 이모지도 UTF-8 로 정확히 처리합니다.</p>
 <p><span class="badge">무료</span><span class="badge">로그인 없음</span><span class="badge">서버 전송 없음</span><span class="badge">인코딩·보안</span></p>
-<aside class="ad-slot" data-ad="top" aria-label="광고"><span>광고 슬롯 (상단) — AdSense / Carbon</span><small>assets/config.js 에서 연결</small></aside>
+<aside class="ad-slot" data-ad="top" aria-label="광고" hidden></aside>
 <div class="card">
   <div class="row">
     <select id="mode" style="width:auto" aria-label="방식">
@@ -38,16 +38,16 @@
   <div class="row"><button data-copy="out">복사</button><button id="clr">지우기</button></div>
   <div id="msg" class="msg" role="status"></div>
 </div>
-<aside class="aff-slot" data-aff="0" aria-label="제휴 배너"><span>제휴 배너 슬롯 #1</span><small>assets/config.js 의 affiliate 에서 연결</small></aside>
-<section class="starter"><b>🚀 데이터 수집이 필요하다면: kdata-works 무료 스타터</b>공공데이터·규제·입찰 정보를 직접 긁지 말고 Apify Actor / MCP 서버로 바로 받아 보세요. 무료 플랜으로 먼저 시험할 수 있습니다. → <a data-apify href="https://apify.com/kdata-works" target="_blank" rel="noopener">apify.com/kdata-works</a></section>
+<aside class="aff-slot" data-aff="0" aria-label="제휴 배너" hidden></aside>
+
 <section aria-labelledby="faq"><h2 id="faq">자주 묻는 질문 (FAQ)</h2>
 <details><summary>한글이 깨지지 않나요?</summary><p>문자열을 먼저 UTF-8 바이트로 바꾼 뒤 Base64 로 인코딩하므로 한글·이모지도 안전합니다. 단순 btoa() 를 쓰면 한글에서 오류가 나는 문제를 피했습니다.</p></details>
 <details><summary>Base64 와 URL-safe Base64 의 차이는?</summary><p>표준 Base64 는 + / = 를 쓰는데 URL 에서는 의미가 달라집니다. URL-safe 는 +→-, /→_ 로 바꾸고 끝의 = 패딩을 뺍니다. JWT 가 이 방식입니다. 디코딩은 두 방식을 모두 자동 인식합니다.</p></details>
 <details><summary>encodeURI 와 encodeURIComponent 중 무엇을 쓰나요?</summary><p>쿼리 값 하나를 인코딩할 때는 encodeURIComponent(URL 인코딩), 이미 완성된 전체 URL 을 보호할 때는 encodeURI(URL 전체)를 씁니다. 후자는 : / ? &amp; = 를 그대로 둡니다.</p></details>
 <details><summary>Base64 는 암호화인가요?</summary><p>아닙니다. 누구나 되돌릴 수 있는 인코딩일 뿐이므로 비밀번호 보호 용도로 쓰면 안 됩니다.</p></details>
 </section>
-<aside class="ad-slot" data-ad="bottom" aria-label="광고"><span>광고 슬롯 (하단) — AdSense</span><small>assets/config.js 에서 연결</small></aside>
-<aside class="aff-slot" data-aff="1" aria-label="제휴 배너"><span>제휴 배너 슬롯 #2</span><small>assets/config.js 의 affiliate 에서 연결</small></aside>
+<aside class="ad-slot" data-ad="bottom" aria-label="광고" hidden></aside>
+<aside class="aff-slot" data-aff="1" aria-label="제휴 배너" hidden></aside>
 <h2>다른 무료 도구</h2><ul class="related"><li><a href="json-csv-converter.html">JSON ↔ CSV 변환기<small>데이터 변환</small></a></li><li><a href="json-schema-generator.html">JSON Schema 생성기<small>데이터 변환</small></a></li><li><a href="cron-expression-explainer.html">Cron 표현식 해석기<small>개발 유틸</small></a></li><li><a href="regex-tester.html">정규식 테스터<small>개발 유틸</small></a></li><li><a href="jwt-decoder.html">JWT 디코더<small>인코딩·보안</small></a></li><li><a href="url-utm-builder.html">URL 파서 · UTM 링크 생성기<small>마케팅</small></a></li><li><a href="markdown-table-converter.html">Markdown 표 변환기<small>데이터 변환</small></a></li><li><a href="yaml-json-converter.html">YAML ↔ JSON 변환기<small>데이터 변환</small></a></li><li><a href="text-json-diff.html">텍스트·JSON Diff 비교<small>텍스트 도구</small></a></li><li><a href="uuid-ulid-generator.html">UUID · ULID · NanoID 생성기<small>개발 유틸</small></a></li><li><a href="curl-to-code.html">cURL → fetch / requests 변환기<small>개발 유틸</small></a></li></ul>
 </main>
 <div class="wrap"><footer><p>모든 계산은 브라우저 안에서만 실행되며 입력 데이터는 서버로 전송되지 않습니다. · <a href="index.html">전체 도구 허브</a> · 마지막 갱신 2026-12-12</p></footer></div>

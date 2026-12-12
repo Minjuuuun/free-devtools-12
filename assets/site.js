@@ -34,22 +34,21 @@
       var kind = el.getAttribute('data-ad');
       if (C.adsenseClient && C.adsenseSlots && C.adsenseSlots[kind]) {
         if (!loaded) { var s = document.createElement('script'); s.async = true; s.crossOrigin = 'anonymous'; s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(C.adsenseClient); document.head.appendChild(s); loaded = true; }
-        el.className += ' filled'; el.innerHTML = '';
+        el.hidden = false; el.className += ' filled'; el.innerHTML = '';
         var ins = document.createElement('ins'); ins.className = 'adsbygoogle'; ins.style.display = 'block';
         ins.setAttribute('data-ad-client', C.adsenseClient); ins.setAttribute('data-ad-slot', C.adsenseSlots[kind]); ins.setAttribute('data-ad-format', 'auto'); ins.setAttribute('data-full-width-responsive', 'true');
         el.appendChild(ins); try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
       } else if (C.carbonSrc && kind === 'top') {
-        el.className += ' filled'; el.innerHTML = ''; var cs = document.createElement('script'); cs.async = true; cs.id = '_carbonads_js'; cs.src = C.carbonSrc; el.appendChild(cs);
+        el.hidden = false; el.className += ' filled'; el.innerHTML = ''; var cs = document.createElement('script'); cs.async = true; cs.id = '_carbonads_js'; cs.src = C.carbonSrc; el.appendChild(cs);
       }
     });
     Site.$$('.aff-slot').forEach(function (el) {
       var a = (C.affiliate || [])[Number(el.getAttribute('data-aff') || 0)];
-      if (a && a.url && a.title) {
-        el.className += ' filled';
+      if (a && a.title && /^https:\/\/[^\s]+$/i.test(a.url)) {
+        el.hidden = false; el.className += ' filled';
         el.innerHTML = '<a rel="sponsored noopener nofollow" target="_blank" href="' + Site.esc(a.url) + '"><b>' + Site.esc(a.title) + '</b></a><span>' + Site.esc(a.desc || '') + '</span><small>제휴 링크 · 구매 시 수수료를 받을 수 있습니다</small>';
       }
     });
-    Site.$$('a[data-apify]').forEach(function (a) { if (C.apifyUrl) a.href = C.apifyUrl; });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

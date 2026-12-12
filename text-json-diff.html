@@ -20,7 +20,7 @@
 <h1>텍스트 / JSON Diff 비교</h1>
 <p class="lead">왼쪽(원본)과 오른쪽(수정본)을 붙여넣으면 줄 단위로 달라진 곳만 칠해서 보여줍니다.</p>
 <p><span class="badge">무료</span><span class="badge">로그인 없음</span><span class="badge">서버 전송 없음</span><span class="badge">텍스트 도구</span></p>
-<aside class="ad-slot" data-ad="top" aria-label="광고"><span>광고 슬롯 (상단) — AdSense / Carbon</span><small>assets/config.js 에서 연결</small></aside>
+<aside class="ad-slot" data-ad="top" aria-label="광고" hidden></aside>
 <div class="card">
   <div class="row">
     <label class="chk"><input type="radio" name="m" value="text" checked> 텍스트</label><label class="chk"><input type="radio" name="m" value="json"> JSON (포맷 후 비교)</label>
@@ -36,16 +36,16 @@
   <div id="msg" class="msg" role="status"></div>
   <div class="out diff" id="res" style="padding:6px 0"></div>
 </div>
-<aside class="aff-slot" data-aff="0" aria-label="제휴 배너"><span>제휴 배너 슬롯 #1</span><small>assets/config.js 의 affiliate 에서 연결</small></aside>
-<section class="starter"><b>🚀 데이터 수집이 필요하다면: kdata-works 무료 스타터</b>공공데이터·규제·입찰 정보를 직접 긁지 말고 Apify Actor / MCP 서버로 바로 받아 보세요. 무료 플랜으로 먼저 시험할 수 있습니다. → <a data-apify href="https://apify.com/kdata-works" target="_blank" rel="noopener">apify.com/kdata-works</a></section>
+<aside class="aff-slot" data-aff="0" aria-label="제휴 배너" hidden></aside>
+
 <section aria-labelledby="faq"><h2 id="faq">자주 묻는 질문 (FAQ)</h2>
 <details><summary>JSON 모드는 무엇이 다른가요?</summary><p>양쪽 JSON 을 파싱해 같은 들여쓰기(2칸)로 다시 출력하고, “키 정렬”을 켜면 객체 키를 알파벳순으로 정렬한 뒤 비교합니다. 키 순서나 공백만 다른 경우 차이로 잡히지 않습니다.</p></details>
 <details><summary>어떤 알고리즘인가요?</summary><p>앞뒤 공통 줄을 먼저 제거한 뒤 최장 공통 부분수열(LCS)로 최소 편집을 계산합니다. 변경 구간이 약 4백만 칸(예: 2000×2000줄)을 넘으면 나눠서 비교하라고 안내합니다.</p></details>
 <details><summary>단어/글자 단위 비교는 안 되나요?</summary><p>이 도구는 줄 단위입니다. 긴 문장 한 줄의 일부만 바뀐 경우에는 문장을 마침표 기준으로 줄바꿈해 넣으면 더 세밀하게 보입니다.</p></details>
 <details><summary>Git diff 와 호환되나요?</summary><p>“Unified diff 복사”는 + / - 접두사 형식으로 복사합니다. 헝크 헤더(@@)는 생략한 간이 형식이라 patch 명령용은 아닙니다.</p></details>
 </section>
-<aside class="ad-slot" data-ad="bottom" aria-label="광고"><span>광고 슬롯 (하단) — AdSense</span><small>assets/config.js 에서 연결</small></aside>
-<aside class="aff-slot" data-aff="1" aria-label="제휴 배너"><span>제휴 배너 슬롯 #2</span><small>assets/config.js 의 affiliate 에서 연결</small></aside>
+<aside class="ad-slot" data-ad="bottom" aria-label="광고" hidden></aside>
+<aside class="aff-slot" data-aff="1" aria-label="제휴 배너" hidden></aside>
 <h2>다른 무료 도구</h2><ul class="related"><li><a href="json-csv-converter.html">JSON ↔ CSV 변환기<small>데이터 변환</small></a></li><li><a href="json-schema-generator.html">JSON Schema 생성기<small>데이터 변환</small></a></li><li><a href="cron-expression-explainer.html">Cron 표현식 해석기<small>개발 유틸</small></a></li><li><a href="regex-tester.html">정규식 테스터<small>개발 유틸</small></a></li><li><a href="jwt-decoder.html">JWT 디코더<small>인코딩·보안</small></a></li><li><a href="url-utm-builder.html">URL 파서 · UTM 링크 생성기<small>마케팅</small></a></li><li><a href="base64-url-encoder.html">Base64 · URL · HTML 인코더<small>인코딩·보안</small></a></li><li><a href="markdown-table-converter.html">Markdown 표 변환기<small>데이터 변환</small></a></li><li><a href="yaml-json-converter.html">YAML ↔ JSON 변환기<small>데이터 변환</small></a></li><li><a href="uuid-ulid-generator.html">UUID · ULID · NanoID 생성기<small>개발 유틸</small></a></li><li><a href="curl-to-code.html">cURL → fetch / requests 변환기<small>개발 유틸</small></a></li></ul>
 </main>
 <div class="wrap"><footer><p>모든 계산은 브라우저 안에서만 실행되며 입력 데이터는 서버로 전송되지 않습니다. · <a href="index.html">전체 도구 허브</a> · 마지막 갱신 2026-12-12</p></footer></div>

@@ -20,7 +20,7 @@
 <h1>URL 쿼리 파서 · UTM 링크 생성기</h1>
 <p class="lead">광고·뉴스레터·SNS 링크에 붙일 UTM을 규칙대로 만들고, 이미 붙은 링크는 표로 분해해 확인합니다.</p>
 <p><span class="badge">무료</span><span class="badge">로그인 없음</span><span class="badge">서버 전송 없음</span><span class="badge">마케팅</span></p>
-<aside class="ad-slot" data-ad="top" aria-label="광고"><span>광고 슬롯 (상단) — AdSense / Carbon</span><small>assets/config.js 에서 연결</small></aside>
+<aside class="ad-slot" data-ad="top" aria-label="광고" hidden></aside>
 <div class="card">
   <label for="url">웹사이트 URL</label>
   <input type="url" id="url" value="https://example.com/landing?ref=home" spellcheck="false" autocomplete="off">
@@ -41,16 +41,16 @@
   <table class="t" id="tbl"><thead><tr><th>키</th><th>값 (디코딩)</th></tr></thead><tbody></tbody></table>
   <div id="meta" class="msg"></div>
 </div>
-<aside class="aff-slot" data-aff="0" aria-label="제휴 배너"><span>제휴 배너 슬롯 #1</span><small>assets/config.js 의 affiliate 에서 연결</small></aside>
-<section class="starter"><b>🚀 데이터 수집이 필요하다면: kdata-works 무료 스타터</b>공공데이터·규제·입찰 정보를 직접 긁지 말고 Apify Actor / MCP 서버로 바로 받아 보세요. 무료 플랜으로 먼저 시험할 수 있습니다. → <a data-apify href="https://apify.com/kdata-works" target="_blank" rel="noopener">apify.com/kdata-works</a></section>
+<aside class="aff-slot" data-aff="0" aria-label="제휴 배너" hidden></aside>
+<section class="starter"><b>캠페인 링크가 최종적으로 어디로 연결되는지 확인하려면</b><a href="https://apify.com/kdata-works/url-metadata-extractor" target="_blank" rel="noopener noreferrer">링크 이동 경로 확인</a> · Apify에서 실행하면 사용량에 따라 비용이 발생할 수 있습니다.</section>
 <section aria-labelledby="faq"><h2 id="faq">자주 묻는 질문 (FAQ)</h2>
 <details><summary>UTM 파라미터란?</summary><p>링크에 붙이는 꼬리표로, 방문자가 어디서 왔는지(source), 어떤 경로인지(medium), 어떤 캠페인인지(campaign)를 Google Analytics 에 알려 줍니다. 필수는 source·medium·campaign 3개이고 term·content·id 는 선택입니다.</p></details>
 <details><summary>대소문자를 왜 소문자로 통일하나요?</summary><p>GA4 는 Email 과 email 을 다른 값으로 집계합니다. 소문자 + 공백 대신 하이픈/밑줄 규칙으로 통일하면 보고서가 쪼개지지 않습니다.</p></details>
 <details><summary>이미 쿼리가 있는 URL 은?</summary><p>기존 파라미터(예: ref=home)는 그대로 두고 utm_ 값만 덮어쓰거나 추가합니다. 비워 둔 UTM 항목은 링크에서 제거됩니다.</p></details>
 <details><summary>내부 링크에도 UTM 을 붙여도 되나요?</summary><p>권장하지 않습니다. 사이트 안의 링크에 UTM 을 붙이면 세션이 새로 시작돼 원래 유입 경로가 덮어써집니다. 외부 채널 링크에만 쓰세요.</p></details>
 </section>
-<aside class="ad-slot" data-ad="bottom" aria-label="광고"><span>광고 슬롯 (하단) — AdSense</span><small>assets/config.js 에서 연결</small></aside>
-<aside class="aff-slot" data-aff="1" aria-label="제휴 배너"><span>제휴 배너 슬롯 #2</span><small>assets/config.js 의 affiliate 에서 연결</small></aside>
+<aside class="ad-slot" data-ad="bottom" aria-label="광고" hidden></aside>
+<aside class="aff-slot" data-aff="1" aria-label="제휴 배너" hidden></aside>
 <h2>다른 무료 도구</h2><ul class="related"><li><a href="json-csv-converter.html">JSON ↔ CSV 변환기<small>데이터 변환</small></a></li><li><a href="json-schema-generator.html">JSON Schema 생성기<small>데이터 변환</small></a></li><li><a href="cron-expression-explainer.html">Cron 표현식 해석기<small>개발 유틸</small></a></li><li><a href="regex-tester.html">정규식 테스터<small>개발 유틸</small></a></li><li><a href="jwt-decoder.html">JWT 디코더<small>인코딩·보안</small></a></li><li><a href="base64-url-encoder.html">Base64 · URL · HTML 인코더<small>인코딩·보안</small></a></li><li><a href="markdown-table-converter.html">Markdown 표 변환기<small>데이터 변환</small></a></li><li><a href="yaml-json-converter.html">YAML ↔ JSON 변환기<small>데이터 변환</small></a></li><li><a href="text-json-diff.html">텍스트·JSON Diff 비교<small>텍스트 도구</small></a></li><li><a href="uuid-ulid-generator.html">UUID · ULID · NanoID 생성기<small>개발 유틸</small></a></li><li><a href="curl-to-code.html">cURL → fetch / requests 변환기<small>개발 유틸</small></a></li></ul>
 </main>
 <div class="wrap"><footer><p>모든 계산은 브라우저 안에서만 실행되며 입력 데이터는 서버로 전송되지 않습니다. · <a href="index.html">전체 도구 허브</a> · 마지막 갱신 2026-12-12</p></footer></div>
