@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JWT 디코더 — Header·Payload 로컬 해석, 만료(exp) 시각 표시 (서버 전송 없음)</title>
+<meta name="description" content="JWT 토큰의 Header와 Payload를 브라우저에서만 디코딩하고 iat·nbf·exp를 읽기 쉬운 시각으로 보여줍니다. 토큰은 서버로 전송되지 않습니다.">
+<meta name="keywords" content="JWT 디코더, jwt decode, JWT 만료 확인, jwt.io 대안, 토큰 해석">
+<link rel="canonical" href="https://minjuuuun.github.io/free-devtools-12/jwt-decoder.html">
+<meta property="og:type" content="website"><meta property="og:title" content="JWT 디코더 — Header·Payload 로컬 해석, 만료(exp) 시각 표시 (서버 전송 없음)"><meta property="og:description" content="JWT 토큰의 Header와 Payload를 브라우저에서만 디코딩하고 iat·nbf·exp를 읽기 쉬운 시각으로 보여줍니다. 토큰은 서버로 전송되지 않습니다."><meta property="og:url" content="https://minjuuuun.github.io/free-devtools-12/jwt-decoder.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"JWT 디코더","url":"https://minjuuuun.github.io/free-devtools-12/jwt-decoder.html","description":"JWT 토큰의 Header와 Payload를 브라우저에서만 디코딩하고 iat·nbf·exp를 읽기 쉬운 시각으로 보여줍니다. 토큰은 서버로 전송되지 않습니다.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"토큰이 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 이 페이지의 JavaScript가 Base64URL을 브라우저 안에서 풀 뿐이며 네트워크 요청이 없습니다. 개발자 도구의 Network 탭에서 확인할 수 있습니다. 그래도 운영 환경의 살아있는 토큰은 어디에도 붙여넣지 않는 습관을 권장합니다."}},{"@type":"Question","name":"서명 검증도 해 주나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 서명 검증에는 비밀키/공개키가 필요하고, 키를 웹 페이지에 넣는 것은 위험합니다. 이 도구는 “내용 읽기”와 “만료 확인” 전용입니다. 검증은 서버 측 라이브러리(jsonwebtoken, PyJWT 등)에서 하세요."}},{"@type":"Question","name":"exp, iat, nbf 는 무슨 뜻인가요?","acceptedAnswer":{"@type":"Answer","text":"exp 는 만료, iat 는 발급, nbf 는 이 시각 이전에는 사용 불가를 뜻하는 UNIX 초 단위 시각입니다. 표에서 UTC 와 내 시간대로 함께 보여 줍니다."}},{"@type":"Question","name":"Payload 가 암호화돼 있나요?","acceptedAnswer":{"@type":"Answer","text":"JWT(JWS)의 Payload는 암호화가 아니라 단순 인코딩입니다. 누구나 읽을 수 있으므로 비밀번호·개인정보를 넣지 마세요."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"무료 DevTools 12","item":"https://minjuuuun.github.io/free-devtools-12/"},{"@type":"ListItem","position":2,"name":"JWT 디코더","item":"https://minjuuuun.github.io/free-devtools-12/jwt-decoder.html"}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">무료 <b>DevTools</b> 12</a><nav class="tools" aria-label="12종 도구"><a href="json-csv-converter.html">JSON ↔ CSV 변환기</a><a href="json-schema-generator.html">JSON Schema 생성기</a><a href="cron-expression-explainer.html">Cron 표현식 해석기</a><a href="regex-tester.html">정규식 테스터</a><a href="jwt-decoder.html" aria-current="page">JWT 디코더</a><a href="url-utm-builder.html">URL 파서 · UTM 링크 생성기</a><a href="base64-url-encoder.html">Base64 · URL · HTML 인코더</a><a href="markdown-table-converter.html">Markdown 표 변환기</a><a href="yaml-json-converter.html">YAML ↔ JSON 변환기</a><a href="text-json-diff.html">텍스트·JSON Diff 비교</a><a href="uuid-ulid-generator.html">UUID · ULID · NanoID 생성기</a><a href="curl-to-code.html">cURL → fetch / requests 변환기</a></nav></div></header>
+<main class="wrap">
+<h1>JWT 디코더 (로컬 전용)</h1>
+<p class="lead">🔒 토큰은 이 페이지 밖으로 전송되지 않습니다. 디코딩은 전부 브라우저 안에서 일어납니다. (서명 검증은 하지 않습니다.)</p>
+<p><span class="badge">무료</span><span class="badge">로그인 없음</span><span class="badge">서버 전송 없음</span><span class="badge">인코딩·보안</span></p>
+<aside class="ad-slot" data-ad="top" aria-label="광고"><span>광고 슬롯 (상단) — AdSense / Carbon</span><small>assets/config.js 에서 연결</small></aside>
+<div class="card">
+  <label for="tok">JWT 토큰 (Bearer 접두사 가능)</label>
+  <textarea id="tok" spellcheck="false" style="min-height:110px" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."></textarea>
+  <div class="row"><button id="sample">예시 토큰</button><button id="clr">지우기</button><span id="status" class="badge"></span></div>
+  <div id="msg" class="msg" role="status"></div>
+  <div class="grid2">
+    <div><label>Header</label><pre class="out" id="h"></pre><div class="row"><button data-copy="h">복사</button></div></div>
+    <div><label>Payload</label><pre class="out" id="p"></pre><div class="row"><button data-copy="p">복사</button></div></div>
+  </div>
+  <h2>시각 클레임</h2>
+  <table class="t" id="times"><thead><tr><th>클레임</th><th>값</th><th>UTC</th><th>내 시간대</th></tr></thead><tbody></tbody></table>
+  <label style="margin-top:12px">Signature (Base64URL)</label><pre class="out" id="sig" style="min-height:30px"></pre>
+</div>
+<aside class="aff-slot" data-aff="0" aria-label="제휴 배너"><span>제휴 배너 슬롯 #1</span><small>assets/config.js 의 affiliate 에서 연결</small></aside>
+<section class="starter"><b>🚀 데이터 수집이 필요하다면: kdata-works 무료 스타터</b>공공데이터·규제·입찰 정보를 직접 긁지 말고 Apify Actor / MCP 서버로 바로 받아 보세요. 무료 플랜으로 먼저 시험할 수 있습니다. → <a data-apify href="https://apify.com/kdata-works" target="_blank" rel="noopener">apify.com/kdata-works</a></section>
+<section aria-labelledby="faq"><h2 id="faq">자주 묻는 질문 (FAQ)</h2>
+<details><summary>토큰이 서버로 전송되나요?</summary><p>아닙니다. 이 페이지의 JavaScript가 Base64URL을 브라우저 안에서 풀 뿐이며 네트워크 요청이 없습니다. 개발자 도구의 Network 탭에서 확인할 수 있습니다. 그래도 운영 환경의 살아있는 토큰은 어디에도 붙여넣지 않는 습관을 권장합니다.</p></details>
+<details><summary>서명 검증도 해 주나요?</summary><p>아니요. 서명 검증에는 비밀키/공개키가 필요하고, 키를 웹 페이지에 넣는 것은 위험합니다. 이 도구는 “내용 읽기”와 “만료 확인” 전용입니다. 검증은 서버 측 라이브러리(jsonwebtoken, PyJWT 등)에서 하세요.</p></details>
+<details><summary>exp, iat, nbf 는 무슨 뜻인가요?</summary><p>exp 는 만료, iat 는 발급, nbf 는 이 시각 이전에는 사용 불가를 뜻하는 UNIX 초 단위 시각입니다. 표에서 UTC 와 내 시간대로 함께 보여 줍니다.</p></details>
+<details><summary>Payload 가 암호화돼 있나요?</summary><p>JWT(JWS)의 Payload는 암호화가 아니라 단순 인코딩입니다. 누구나 읽을 수 있으므로 비밀번호·개인정보를 넣지 마세요.</p></details>
+</section>
+<aside class="ad-slot" data-ad="bottom" aria-label="광고"><span>광고 슬롯 (하단) — AdSense</span><small>assets/config.js 에서 연결</small></aside>
+<aside class="aff-slot" data-aff="1" aria-label="제휴 배너"><span>제휴 배너 슬롯 #2</span><small>assets/config.js 의 affiliate 에서 연결</small></aside>
+<h2>다른 무료 도구</h2><ul class="related"><li><a href="json-csv-converter.html">JSON ↔ CSV 변환기<small>데이터 변환</small></a></li><li><a href="json-schema-generator.html">JSON Schema 생성기<small>데이터 변환</small></a></li><li><a href="cron-expression-explainer.html">Cron 표현식 해석기<small>개발 유틸</small></a></li><li><a href="regex-tester.html">정규식 테스터<small>개발 유틸</small></a></li><li><a href="url-utm-builder.html">URL 파서 · UTM 링크 생성기<small>마케팅</small></a></li><li><a href="base64-url-encoder.html">Base64 · URL · HTML 인코더<small>인코딩·보안</small></a></li><li><a href="markdown-table-converter.html">Markdown 표 변환기<small>데이터 변환</small></a></li><li><a href="yaml-json-converter.html">YAML ↔ JSON 변환기<small>데이터 변환</small></a></li><li><a href="text-json-diff.html">텍스트·JSON Diff 비교<small>텍스트 도구</small></a></li><li><a href="uuid-ulid-generator.html">UUID · ULID · NanoID 생성기<small>개발 유틸</small></a></li><li><a href="curl-to-code.html">cURL → fetch / requests 변환기<small>개발 유틸</small></a></li></ul>
+</main>
+<div class="wrap"><footer><p>모든 계산은 브라우저 안에서만 실행되며 입력 데이터는 서버로 전송되지 않습니다. · <a href="index.html">전체 도구 허브</a> · 마지막 갱신 2026-12-12</p></footer></div>
+<script src="assets/config.js"></script><script src="assets/lib.js"></script><script src="assets/site.js"></script>
+<script>
+(function(){
+var $=Site.$, D=DevLib;
+var LAB={iat:'발급 시각 (iat)',nbf:'사용 가능 시작 (nbf)',exp:'만료 (exp)'};
+function run(){
+  var t=$('#tok').value, m=$('#msg'), st=$('#status');
+  if(!t.trim()){ ['h','p','sig'].forEach(function(i){$('#'+i).textContent=''}); $('#times tbody').innerHTML=''; Site.msg(m,''); st.textContent=''; return; }
+  try{
+    var r=D.decodeJwt(t); Site.msg(m,'');
+    $('#h').textContent=JSON.stringify(r.header,null,2); $('#p').textContent=JSON.stringify(r.payload,null,2); $('#sig').textContent=r.signature||'(서명 없음 — alg: none 가능성)';
+    $('#times tbody').innerHTML=['iat','nbf','exp'].filter(function(k){return r.payload[k]!=null}).map(function(k){
+      var d=new Date(r.payload[k]*1000); return '<tr><td>'+LAB[k]+'</td><td>'+r.payload[k]+'</td><td>'+d.toISOString()+'</td><td>'+d.toLocaleString()+'</td></tr>'; }).join('');
+    var txt={expired:'⛔ 만료됨 ('+(r.remainSec!=null?D.humanDuration(r.remainSec,true):'')+')',valid:'✅ 유효 ('+(r.remainSec!=null?D.humanDuration(r.remainSec,true):'')+')','not-yet':'⏳ 아직 사용 불가 (nbf)','no-exp':'ℹ️ exp 없음 (만료 없는 토큰)'};
+    st.textContent=txt[r.status]; if(r.header.alg==='none'){ st.textContent+=' · ⚠️ alg=none 은 서명이 없습니다'; }
+  }catch(e){ Site.msg(m,'오류: '+e.message,'err'); ['h','p','sig'].forEach(function(i){$('#'+i).textContent=''}); $('#times tbody').innerHTML=''; st.textContent=''; }
+}
+$('#tok').oninput=Site.debounce(run,150); $('#clr').onclick=function(){$('#tok').value='';run()};
+$('#sample').onclick=function(){ var now=Math.floor(Date.now()/1000); var b=function(o){return DevLib.b64encode(JSON.stringify(o),true)}; $('#tok').value=b({alg:'HS256',typ:'JWT'})+'.'+b({sub:'1234567890',name:'홍길동',admin:true,iat:now,exp:now+3600})+'.c2FtcGxlLXNpZ25hdHVyZQ'; run(); };
+setInterval(function(){ if($('#tok').value.trim()) run(); },30000);
+})();
+</script>
+</body>
+</html>

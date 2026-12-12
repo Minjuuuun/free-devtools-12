@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cron 표현식 해석기 — 한국어/영어 설명 + 다음 10회 실행 시각</title>
+<meta name="description" content="cron 5필드(분 시 일 월 요일)를 한국어·영어로 풀어 설명하고 다음 10회 실행 시각을 계산합니다. */5, 1-5, MON-FRI, @daily 지원. 서버 전송 없음.">
+<meta name="keywords" content="cron 표현식, crontab 해석, cron expression explainer, 크론 계산기, 다음 실행 시간">
+<link rel="canonical" href="https://minjuuuun.github.io/free-devtools-12/cron-expression-explainer.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Cron 표현식 해석기 — 한국어/영어 설명 + 다음 10회 실행 시각"><meta property="og:description" content="cron 5필드(분 시 일 월 요일)를 한국어·영어로 풀어 설명하고 다음 10회 실행 시각을 계산합니다. */5, 1-5, MON-FRI, @daily 지원. 서버 전송 없음."><meta property="og:url" content="https://minjuuuun.github.io/free-devtools-12/cron-expression-explainer.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Cron 표현식 해석기","url":"https://minjuuuun.github.io/free-devtools-12/cron-expression-explainer.html","description":"cron 5필드(분 시 일 월 요일)를 한국어·영어로 풀어 설명하고 다음 10회 실행 시각을 계산합니다. */5, 1-5, MON-FRI, @daily 지원. 서버 전송 없음.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Cron 5필드의 순서는?","acceptedAnswer":{"@type":"Answer","text":"분(0-59) 시(0-23) 일(1-31) 월(1-12 또는 JAN-DEC) 요일(0-6, 0과 7은 일요일, 또는 SUN-SAT) 순서입니다. 리눅스 crontab, GitHub Actions, Kubernetes CronJob이 이 형식을 씁니다."}},{"@type":"Question","name":"일(DOM)과 요일(DOW)을 둘 다 지정하면?","acceptedAnswer":{"@type":"Answer","text":"표준 cron 규칙대로 둘 중 하나만 맞아도 실행(OR)됩니다. 하나가 *이면 다른 쪽 조건만 적용됩니다. 이 도구도 같은 규칙으로 다음 실행 시각을 계산합니다."}},{"@type":"Question","name":"초 단위나 연도 필드는 지원하나요?","acceptedAnswer":{"@type":"Answer","text":"Quartz/Spring 의 6~7필드(초·연도 포함)는 지원하지 않습니다. 5필드 표준 형식만 해석합니다. 필요하면 맨 앞 초 필드를 제거해서 넣어 보세요."}},{"@type":"Question","name":"GitHub Actions 의 cron 은 어느 시간대인가요?","acceptedAnswer":{"@type":"Answer","text":"GitHub Actions 의 schedule 은 항상 UTC 입니다. 한국 시간(KST) 오전 9시에 돌리려면 UTC 0시, 즉 “0 0 * * *” 로 써야 합니다. 위의 “UTC” 옵션으로 확인하세요."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"무료 DevTools 12","item":"https://minjuuuun.github.io/free-devtools-12/"},{"@type":"ListItem","position":2,"name":"Cron 표현식 해석기","item":"https://minjuuuun.github.io/free-devtools-12/cron-expression-explainer.html"}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">무료 <b>DevTools</b> 12</a><nav class="tools" aria-label="12종 도구"><a href="json-csv-converter.html">JSON ↔ CSV 변환기</a><a href="json-schema-generator.html">JSON Schema 생성기</a><a href="cron-expression-explainer.html" aria-current="page">Cron 표현식 해석기</a><a href="regex-tester.html">정규식 테스터</a><a href="jwt-decoder.html">JWT 디코더</a><a href="url-utm-builder.html">URL 파서 · UTM 링크 생성기</a><a href="base64-url-encoder.html">Base64 · URL · HTML 인코더</a><a href="markdown-table-converter.html">Markdown 표 변환기</a><a href="yaml-json-converter.html">YAML ↔ JSON 변환기</a><a href="text-json-diff.html">텍스트·JSON Diff 비교</a><a href="uuid-ulid-generator.html">UUID · ULID · NanoID 생성기</a><a href="curl-to-code.html">cURL → fetch / requests 변환기</a></nav></div></header>
+<main class="wrap">
+<h1>Cron 표현식 해석기</h1>
+<p class="lead">“*/5 9-17 * * 1-5” 같은 표현을 사람이 읽는 문장으로 바꾸고, 다음 실행 시각 10개를 보여줍니다.</p>
+<p><span class="badge">무료</span><span class="badge">로그인 없음</span><span class="badge">서버 전송 없음</span><span class="badge">개발 유틸</span></p>
+<aside class="ad-slot" data-ad="top" aria-label="광고"><span>광고 슬롯 (상단) — AdSense / Carbon</span><small>assets/config.js 에서 연결</small></aside>
+<div class="card">
+  <label for="expr">Cron 표현식 (분 시 일 월 요일)</label>
+  <input type="text" id="expr" value="*/15 9-17 * * 1-5" spellcheck="false" autocomplete="off">
+  <div class="row"><span>예시:</span>
+    <button data-ex="*/5 * * * *">5분마다</button><button data-ex="0 9 * * 1-5">평일 9시</button><button data-ex="30 2 1 * *">매월 1일 02:30</button><button data-ex="0 0 * * 0">일요일 자정</button><button data-ex="@hourly">@hourly</button>
+    <select id="tz" style="width:auto" aria-label="시간대"><option value="local">내 브라우저 시간대</option><option value="utc">UTC</option></select></div>
+  <div id="msg" class="msg" role="status"></div>
+  <div class="grid2"><div><label>한국어</label><div class="out" id="ko"></div></div><div><label>English</label><div class="out" id="en"></div></div></div>
+  <h2>필드별 값</h2>
+  <table class="t" id="fields"><thead><tr><th>필드</th><th>입력</th><th>허용 값</th></tr></thead><tbody></tbody></table>
+  <h2>다음 10회 실행</h2>
+  <table class="t" id="runs"><thead><tr><th>#</th><th>일시</th><th>요일</th><th>지금부터</th></tr></thead><tbody></tbody></table>
+</div>
+<aside class="aff-slot" data-aff="0" aria-label="제휴 배너"><span>제휴 배너 슬롯 #1</span><small>assets/config.js 의 affiliate 에서 연결</small></aside>
+<section class="starter"><b>🚀 데이터 수집이 필요하다면: kdata-works 무료 스타터</b>공공데이터·규제·입찰 정보를 직접 긁지 말고 Apify Actor / MCP 서버로 바로 받아 보세요. 무료 플랜으로 먼저 시험할 수 있습니다. → <a data-apify href="https://apify.com/kdata-works" target="_blank" rel="noopener">apify.com/kdata-works</a></section>
+<section aria-labelledby="faq"><h2 id="faq">자주 묻는 질문 (FAQ)</h2>
+<details><summary>Cron 5필드의 순서는?</summary><p>분(0-59) 시(0-23) 일(1-31) 월(1-12 또는 JAN-DEC) 요일(0-6, 0과 7은 일요일, 또는 SUN-SAT) 순서입니다. 리눅스 crontab, GitHub Actions, Kubernetes CronJob이 이 형식을 씁니다.</p></details>
+<details><summary>일(DOM)과 요일(DOW)을 둘 다 지정하면?</summary><p>표준 cron 규칙대로 둘 중 하나만 맞아도 실행(OR)됩니다. 하나가 *이면 다른 쪽 조건만 적용됩니다. 이 도구도 같은 규칙으로 다음 실행 시각을 계산합니다.</p></details>
+<details><summary>초 단위나 연도 필드는 지원하나요?</summary><p>Quartz/Spring 의 6~7필드(초·연도 포함)는 지원하지 않습니다. 5필드 표준 형식만 해석합니다. 필요하면 맨 앞 초 필드를 제거해서 넣어 보세요.</p></details>
+<details><summary>GitHub Actions 의 cron 은 어느 시간대인가요?</summary><p>GitHub Actions 의 schedule 은 항상 UTC 입니다. 한국 시간(KST) 오전 9시에 돌리려면 UTC 0시, 즉 “0 0 * * *” 로 써야 합니다. 위의 “UTC” 옵션으로 확인하세요.</p></details>
+</section>
+<aside class="ad-slot" data-ad="bottom" aria-label="광고"><span>광고 슬롯 (하단) — AdSense</span><small>assets/config.js 에서 연결</small></aside>
+<aside class="aff-slot" data-aff="1" aria-label="제휴 배너"><span>제휴 배너 슬롯 #2</span><small>assets/config.js 의 affiliate 에서 연결</small></aside>
+<h2>다른 무료 도구</h2><ul class="related"><li><a href="json-csv-converter.html">JSON ↔ CSV 변환기<small>데이터 변환</small></a></li><li><a href="json-schema-generator.html">JSON Schema 생성기<small>데이터 변환</small></a></li><li><a href="regex-tester.html">정규식 테스터<small>개발 유틸</small></a></li><li><a href="jwt-decoder.html">JWT 디코더<small>인코딩·보안</small></a></li><li><a href="url-utm-builder.html">URL 파서 · UTM 링크 생성기<small>마케팅</small></a></li><li><a href="base64-url-encoder.html">Base64 · URL · HTML 인코더<small>인코딩·보안</small></a></li><li><a href="markdown-table-converter.html">Markdown 표 변환기<small>데이터 변환</small></a></li><li><a href="yaml-json-converter.html">YAML ↔ JSON 변환기<small>데이터 변환</small></a></li><li><a href="text-json-diff.html">텍스트·JSON Diff 비교<small>텍스트 도구</small></a></li><li><a href="uuid-ulid-generator.html">UUID · ULID · NanoID 생성기<small>개발 유틸</small></a></li><li><a href="curl-to-code.html">cURL → fetch / requests 변환기<small>개발 유틸</small></a></li></ul>
+</main>
+<div class="wrap"><footer><p>모든 계산은 브라우저 안에서만 실행되며 입력 데이터는 서버로 전송되지 않습니다. · <a href="index.html">전체 도구 허브</a> · 마지막 갱신 2026-12-12</p></footer></div>
+<script src="assets/config.js"></script><script src="assets/lib.js"></script><script src="assets/site.js"></script>
+<script>
+(function(){
+var $=Site.$, D=DevLib, NAMES=[['분','minute'],['시','hour'],['일','dom'],['월','month'],['요일','dow']];
+function fmt(d,utc){ var p=function(n){return String(n).padStart(2,'0')}; return utc?(d.getUTCFullYear()+'-'+p(d.getUTCMonth()+1)+'-'+p(d.getUTCDate())+' '+p(d.getUTCHours())+':'+p(d.getUTCMinutes())+' UTC'):(d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())); }
+function run(){
+  var e=$('#expr').value, m=$('#msg'), utc=$('#tz').value==='utc';
+  try{
+    var f=D.parseCron(e); Site.msg(m,'');
+    $('#ko').textContent=D.explainCron(e,'ko'); $('#en').textContent=D.explainCron(e,'en');
+    var raw=f.expr.split(' ');
+    $('#fields tbody').innerHTML=NAMES.map(function(n,i){ return '<tr><td>'+n[0]+'</td><td><code>'+Site.esc(raw[i])+'</code></td><td>'+Site.esc(f[n[1]].set.join(', '))+'</td></tr>'; }).join('');
+    var now=new Date(), runs=D.nextRuns(e,10,now,utc?'utc':'local'), DOW=['일','월','화','수','목','금','토'];
+    $('#runs tbody').innerHTML=runs.length?runs.map(function(d,i){ return '<tr><td>'+(i+1)+'</td><td>'+fmt(d,utc)+'</td><td>'+DOW[utc?d.getUTCDay():d.getDay()]+'</td><td>'+D.humanDuration((d-now)/1000,true)+'</td></tr>'; }).join(''):'<tr><td colspan="4">8년 안에 실행되는 날이 없습니다 (예: 2월 31일)</td></tr>';
+  }catch(x){ Site.msg(m,'오류: '+x.message,'err'); $('#ko').textContent=$('#en').textContent=''; $('#fields tbody').innerHTML=$('#runs tbody').innerHTML=''; }
+}
+$('#expr').oninput=Site.debounce(run,150); $('#tz').onchange=run;
+Site.$$('[data-ex]').forEach(function(b){ b.onclick=function(){ $('#expr').value=b.getAttribute('data-ex'); run(); }; });
+run();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cURL 변환기 — cURL 명령을 JavaScript fetch / Python requests 코드로</title>
+<meta name="description" content="API 문서의 curl 명령을 붙여넣으면 JavaScript fetch 와 Python requests 코드로 즉시 변환합니다. -H, -d, --json, -u, -F, -X 지원. 로컬 처리.">
+<meta name="keywords" content="curl to fetch, curl to python, curl 변환, curl requests 변환, API 코드 변환">
+<link rel="canonical" href="https://minjuuuun.github.io/free-devtools-12/curl-to-code.html">
+<meta property="og:type" content="website"><meta property="og:title" content="cURL 변환기 — cURL 명령을 JavaScript fetch / Python requests 코드로"><meta property="og:description" content="API 문서의 curl 명령을 붙여넣으면 JavaScript fetch 와 Python requests 코드로 즉시 변환합니다. -H, -d, --json, -u, -F, -X 지원. 로컬 처리."><meta property="og:url" content="https://minjuuuun.github.io/free-devtools-12/curl-to-code.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"cURL → fetch / requests 변환기","url":"https://minjuuuun.github.io/free-devtools-12/curl-to-code.html","description":"API 문서의 curl 명령을 붙여넣으면 JavaScript fetch 와 Python requests 코드로 즉시 변환합니다. -H, -d, --json, -u, -F, -X 지원. 로컬 처리.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"어떤 curl 옵션을 지원하나요?","acceptedAnswer":{"@type":"Answer","text":"-X/--request, -H/--header, -d/--data/--data-raw/--data-binary/--data-urlencode, --json, -u/--user, -F/--form, -b/--cookie, -A/--user-agent, -e/--referer, -G/--get, --url 을 해석합니다. -L, -s, -k, --compressed 등 동작 옵션은 무시합니다."}},{"@type":"Question","name":"JSON 본문은 어떻게 변환되나요?","acceptedAnswer":{"@type":"Answer","text":"Content-Type 이 application/json 이고 본문이 올바른 JSON 이면 fetch 는 JSON.stringify({...}), Python 은 json=payload(딕셔너리)로 만듭니다. 그 외에는 문자열 그대로 body/data 로 넣습니다."}},{"@type":"Question","name":"-u 사용자:비밀번호는요?","acceptedAnswer":{"@type":"Answer","text":"fetch 는 Authorization: Basic 헤더(Base64)로, requests 는 auth=(user, pass) 로 변환합니다. 입력은 서버로 전송되지 않지만 변환 결과를 공유할 때는 비밀값을 지우세요."}},{"@type":"Question","name":"Windows cmd 형식 curl 도 되나요?","acceptedAnswer":{"@type":"Answer","text":"줄 끝 ^ 와 \\ 줄바꿈 이어쓰기는 처리합니다. 다만 cmd 의 큰따옴표 이스케이프 방식은 완전히 호환되지 않을 수 있으니 bash 형식으로 복사하길 권장합니다(크롬 “Copy as cURL (bash)”)."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"무료 DevTools 12","item":"https://minjuuuun.github.io/free-devtools-12/"},{"@type":"ListItem","position":2,"name":"cURL → fetch / requests 변환기","item":"https://minjuuuun.github.io/free-devtools-12/curl-to-code.html"}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">무료 <b>DevTools</b> 12</a><nav class="tools" aria-label="12종 도구"><a href="json-csv-converter.html">JSON ↔ CSV 변환기</a><a href="json-schema-generator.html">JSON Schema 생성기</a><a href="cron-expression-explainer.html">Cron 표현식 해석기</a><a href="regex-tester.html">정규식 테스터</a><a href="jwt-decoder.html">JWT 디코더</a><a href="url-utm-builder.html">URL 파서 · UTM 링크 생성기</a><a href="base64-url-encoder.html">Base64 · URL · HTML 인코더</a><a href="markdown-table-converter.html">Markdown 표 변환기</a><a href="yaml-json-converter.html">YAML ↔ JSON 변환기</a><a href="text-json-diff.html">텍스트·JSON Diff 비교</a><a href="uuid-ulid-generator.html">UUID · ULID · NanoID 생성기</a><a href="curl-to-code.html" aria-current="page">cURL → fetch / requests 변환기</a></nav></div></header>
+<main class="wrap">
+<h1>cURL → JavaScript fetch / Python requests</h1>
+<p class="lead">API 문서나 크롬 개발자도구 “Copy as cURL” 을 붙여넣으면 바로 쓸 수 있는 코드로 바꿉니다. 인증 정보는 서버로 보내지 않습니다.</p>
+<p><span class="badge">무료</span><span class="badge">로그인 없음</span><span class="badge">서버 전송 없음</span><span class="badge">개발 유틸</span></p>
+<aside class="ad-slot" data-ad="top" aria-label="광고"><span>광고 슬롯 (상단) — AdSense / Carbon</span><small>assets/config.js 에서 연결</small></aside>
+<div class="card">
+  <label for="inp">cURL 명령</label>
+  <textarea id="inp" spellcheck="false" style="min-height:150px" placeholder="curl -X POST https://api.example.com/v1/items -H 'Content-Type: application/json' -d '{&quot;name&quot;:&quot;test&quot;}'"></textarea>
+  <div class="row"><button class="primary" id="go">변환</button><button id="sample">예시</button><span id="info" class="badge"></span></div>
+  <div id="msg" class="msg" role="status"></div>
+  <div class="grid2">
+    <div><label>JavaScript (fetch)</label><pre class="out" id="js"></pre><div class="row"><button data-copy="js">복사</button></div></div>
+    <div><label>Python (requests)</label><pre class="out" id="py"></pre><div class="row"><button data-copy="py">복사</button></div></div>
+  </div>
+</div>
+<aside class="aff-slot" data-aff="0" aria-label="제휴 배너"><span>제휴 배너 슬롯 #1</span><small>assets/config.js 의 affiliate 에서 연결</small></aside>
+<section class="starter"><b>🚀 데이터 수집이 필요하다면: kdata-works 무료 스타터</b>공공데이터·규제·입찰 정보를 직접 긁지 말고 Apify Actor / MCP 서버로 바로 받아 보세요. 무료 플랜으로 먼저 시험할 수 있습니다. → <a data-apify href="https://apify.com/kdata-works" target="_blank" rel="noopener">apify.com/kdata-works</a></section>
+<section aria-labelledby="faq"><h2 id="faq">자주 묻는 질문 (FAQ)</h2>
+<details><summary>어떤 curl 옵션을 지원하나요?</summary><p>-X/--request, -H/--header, -d/--data/--data-raw/--data-binary/--data-urlencode, --json, -u/--user, -F/--form, -b/--cookie, -A/--user-agent, -e/--referer, -G/--get, --url 을 해석합니다. -L, -s, -k, --compressed 등 동작 옵션은 무시합니다.</p></details>
+<details><summary>JSON 본문은 어떻게 변환되나요?</summary><p>Content-Type 이 application/json 이고 본문이 올바른 JSON 이면 fetch 는 JSON.stringify({...}), Python 은 json=payload(딕셔너리)로 만듭니다. 그 외에는 문자열 그대로 body/data 로 넣습니다.</p></details>
+<details><summary>-u 사용자:비밀번호는요?</summary><p>fetch 는 Authorization: Basic 헤더(Base64)로, requests 는 auth=(user, pass) 로 변환합니다. 입력은 서버로 전송되지 않지만 변환 결과를 공유할 때는 비밀값을 지우세요.</p></details>
+<details><summary>Windows cmd 형식 curl 도 되나요?</summary><p>줄 끝 ^ 와 \ 줄바꿈 이어쓰기는 처리합니다. 다만 cmd 의 큰따옴표 이스케이프 방식은 완전히 호환되지 않을 수 있으니 bash 형식으로 복사하길 권장합니다(크롬 “Copy as cURL (bash)”).</p></details>
+</section>
+<aside class="ad-slot" data-ad="bottom" aria-label="광고"><span>광고 슬롯 (하단) — AdSense</span><small>assets/config.js 에서 연결</small></aside>
+<aside class="aff-slot" data-aff="1" aria-label="제휴 배너"><span>제휴 배너 슬롯 #2</span><small>assets/config.js 의 affiliate 에서 연결</small></aside>
+<h2>다른 무료 도구</h2><ul class="related"><li><a href="json-csv-converter.html">JSON ↔ CSV 변환기<small>데이터 변환</small></a></li><li><a href="json-schema-generator.html">JSON Schema 생성기<small>데이터 변환</small></a></li><li><a href="cron-expression-explainer.html">Cron 표현식 해석기<small>개발 유틸</small></a></li><li><a href="regex-tester.html">정규식 테스터<small>개발 유틸</small></a></li><li><a href="jwt-decoder.html">JWT 디코더<small>인코딩·보안</small></a></li><li><a href="url-utm-builder.html">URL 파서 · UTM 링크 생성기<small>마케팅</small></a></li><li><a href="base64-url-encoder.html">Base64 · URL · HTML 인코더<small>인코딩·보안</small></a></li><li><a href="markdown-table-converter.html">Markdown 표 변환기<small>데이터 변환</small></a></li><li><a href="yaml-json-converter.html">YAML ↔ JSON 변환기<small>데이터 변환</small></a></li><li><a href="text-json-diff.html">텍스트·JSON Diff 비교<small>텍스트 도구</small></a></li><li><a href="uuid-ulid-generator.html">UUID · ULID · NanoID 생성기<small>개발 유틸</small></a></li></ul>
+</main>
+<div class="wrap"><footer><p>모든 계산은 브라우저 안에서만 실행되며 입력 데이터는 서버로 전송되지 않습니다. · <a href="index.html">전체 도구 허브</a> · 마지막 갱신 2026-12-12</p></footer></div>
+<script src="assets/config.js"></script><script src="assets/lib.js"></script><script src="assets/site.js"></script>
+<script>
+(function(){
+var $=Site.$, D=DevLib;
+function run(){ var m=$('#msg'), v=$('#inp').value;
+  if(!v.trim()){ $('#js').textContent=$('#py').textContent=''; $('#info').textContent=''; Site.msg(m,''); return; }
+  try{ var r=D.parseCurl(v); $('#js').textContent=D.curlToFetch(r); $('#py').textContent=D.curlToPython(r); $('#info').textContent=r.method+' · 헤더 '+r.headers.length+'개'+(r.body!=null?' · 본문 있음':''); Site.msg(m,'변환 완료','ok'); }
+  catch(e){ $('#js').textContent=$('#py').textContent=''; $('#info').textContent=''; Site.msg(m,'오류: '+e.message,'err'); } }
+$('#inp').oninput=Site.debounce(run,200); $('#go').onclick=run;
+$('#sample').onclick=function(){ $('#inp').value="curl -X POST 'https://api.example.com/v1/items' \\\n  -H 'Authorization: Bearer YOUR_TOKEN' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"name\":\"테스트\",\"tags\":[\"a\",\"b\"],\"active\":true}'"; run(); };
+$('#sample').click();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UTM 링크 생성기 + URL 쿼리 파서 — 캠페인 URL 만들기 (무료)</title>
+<meta name="description" content="UTM 파라미터(source·medium·campaign·term·content)를 붙인 캠페인 링크를 만들고, 임의 URL의 쿼리스트링을 표로 분해합니다. 한글 값 자동 인코딩.">
+<meta name="keywords" content="UTM 생성기, utm builder, URL 쿼리 파서, 캠페인 링크, GA4 UTM">
+<link rel="canonical" href="https://minjuuuun.github.io/free-devtools-12/url-utm-builder.html">
+<meta property="og:type" content="website"><meta property="og:title" content="UTM 링크 생성기 + URL 쿼리 파서 — 캠페인 URL 만들기 (무료)"><meta property="og:description" content="UTM 파라미터(source·medium·campaign·term·content)를 붙인 캠페인 링크를 만들고, 임의 URL의 쿼리스트링을 표로 분해합니다. 한글 값 자동 인코딩."><meta property="og:url" content="https://minjuuuun.github.io/free-devtools-12/url-utm-builder.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"URL 파서 · UTM 링크 생성기","url":"https://minjuuuun.github.io/free-devtools-12/url-utm-builder.html","description":"UTM 파라미터(source·medium·campaign·term·content)를 붙인 캠페인 링크를 만들고, 임의 URL의 쿼리스트링을 표로 분해합니다. 한글 값 자동 인코딩.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"UTM 파라미터란?","acceptedAnswer":{"@type":"Answer","text":"링크에 붙이는 꼬리표로, 방문자가 어디서 왔는지(source), 어떤 경로인지(medium), 어떤 캠페인인지(campaign)를 Google Analytics 에 알려 줍니다. 필수는 source·medium·campaign 3개이고 term·content·id 는 선택입니다."}},{"@type":"Question","name":"대소문자를 왜 소문자로 통일하나요?","acceptedAnswer":{"@type":"Answer","text":"GA4 는 Email 과 email 을 다른 값으로 집계합니다. 소문자 + 공백 대신 하이픈/밑줄 규칙으로 통일하면 보고서가 쪼개지지 않습니다."}},{"@type":"Question","name":"이미 쿼리가 있는 URL 은?","acceptedAnswer":{"@type":"Answer","text":"기존 파라미터(예: ref=home)는 그대로 두고 utm_ 값만 덮어쓰거나 추가합니다. 비워 둔 UTM 항목은 링크에서 제거됩니다."}},{"@type":"Question","name":"내부 링크에도 UTM 을 붙여도 되나요?","acceptedAnswer":{"@type":"Answer","text":"권장하지 않습니다. 사이트 안의 링크에 UTM 을 붙이면 세션이 새로 시작돼 원래 유입 경로가 덮어써집니다. 외부 채널 링크에만 쓰세요."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"무료 DevTools 12","item":"https://minjuuuun.github.io/free-devtools-12/"},{"@type":"ListItem","position":2,"name":"URL 파서 · UTM 링크 생성기","item":"https://minjuuuun.github.io/free-devtools-12/url-utm-builder.html"}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">무료 <b>DevTools</b> 12</a><nav class="tools" aria-label="12종 도구"><a href="json-csv-converter.html">JSON ↔ CSV 변환기</a><a href="json-schema-generator.html">JSON Schema 생성기</a><a href="cron-expression-explainer.html">Cron 표현식 해석기</a><a href="regex-tester.html">정규식 테스터</a><a href="jwt-decoder.html">JWT 디코더</a><a href="url-utm-builder.html" aria-current="page">URL 파서 · UTM 링크 생성기</a><a href="base64-url-encoder.html">Base64 · URL · HTML 인코더</a><a href="markdown-table-converter.html">Markdown 표 변환기</a><a href="yaml-json-converter.html">YAML ↔ JSON 변환기</a><a href="text-json-diff.html">텍스트·JSON Diff 비교</a><a href="uuid-ulid-generator.html">UUID · ULID · NanoID 생성기</a><a href="curl-to-code.html">cURL → fetch / requests 변환기</a></nav></div></header>
+<main class="wrap">
+<h1>URL 쿼리 파서 · UTM 링크 생성기</h1>
+<p class="lead">광고·뉴스레터·SNS 링크에 붙일 UTM을 규칙대로 만들고, 이미 붙은 링크는 표로 분해해 확인합니다.</p>
+<p><span class="badge">무료</span><span class="badge">로그인 없음</span><span class="badge">서버 전송 없음</span><span class="badge">마케팅</span></p>
+<aside class="ad-slot" data-ad="top" aria-label="광고"><span>광고 슬롯 (상단) — AdSense / Carbon</span><small>assets/config.js 에서 연결</small></aside>
+<div class="card">
+  <label for="url">웹사이트 URL</label>
+  <input type="url" id="url" value="https://example.com/landing?ref=home" spellcheck="false" autocomplete="off">
+  <div class="grid2" style="margin-top:10px">
+    <div><label for="source">utm_source * (예: newsletter)</label><input type="text" id="source" value="newsletter"></div>
+    <div><label for="medium">utm_medium * (예: email)</label><input type="text" id="medium" value="email"></div>
+    <div><label for="campaign">utm_campaign * (예: spring_sale)</label><input type="text" id="campaign" value="spring_sale"></div>
+    <div><label for="term">utm_term (유료 검색 키워드)</label><input type="text" id="term"></div>
+    <div><label for="content">utm_content (A/B 구분)</label><input type="text" id="content"></div>
+    <div><label for="uid">utm_id (캠페인 ID)</label><input type="text" id="uid"></div>
+  </div>
+  <div class="row"><label class="chk"><input type="checkbox" id="lc" checked> 값을 소문자로</label><label class="chk"><input type="checkbox" id="ds" checked> 공백을 하이픈(-)으로</label></div>
+  <div id="msg" class="msg" role="status"></div>
+  <label for="out">완성된 링크</label>
+  <textarea id="out" readonly style="min-height:70px;white-space:pre-wrap;word-break:break-all"></textarea>
+  <div class="row"><button class="primary" data-copy="out">링크 복사</button></div>
+  <h2>쿼리 파라미터 분해</h2>
+  <table class="t" id="tbl"><thead><tr><th>키</th><th>값 (디코딩)</th></tr></thead><tbody></tbody></table>
+  <div id="meta" class="msg"></div>
+</div>
+<aside class="aff-slot" data-aff="0" aria-label="제휴 배너"><span>제휴 배너 슬롯 #1</span><small>assets/config.js 의 affiliate 에서 연결</small></aside>
+<section class="starter"><b>🚀 데이터 수집이 필요하다면: kdata-works 무료 스타터</b>공공데이터·규제·입찰 정보를 직접 긁지 말고 Apify Actor / MCP 서버로 바로 받아 보세요. 무료 플랜으로 먼저 시험할 수 있습니다. → <a data-apify href="https://apify.com/kdata-works" target="_blank" rel="noopener">apify.com/kdata-works</a></section>
+<section aria-labelledby="faq"><h2 id="faq">자주 묻는 질문 (FAQ)</h2>
+<details><summary>UTM 파라미터란?</summary><p>링크에 붙이는 꼬리표로, 방문자가 어디서 왔는지(source), 어떤 경로인지(medium), 어떤 캠페인인지(campaign)를 Google Analytics 에 알려 줍니다. 필수는 source·medium·campaign 3개이고 term·content·id 는 선택입니다.</p></details>
+<details><summary>대소문자를 왜 소문자로 통일하나요?</summary><p>GA4 는 Email 과 email 을 다른 값으로 집계합니다. 소문자 + 공백 대신 하이픈/밑줄 규칙으로 통일하면 보고서가 쪼개지지 않습니다.</p></details>
+<details><summary>이미 쿼리가 있는 URL 은?</summary><p>기존 파라미터(예: ref=home)는 그대로 두고 utm_ 값만 덮어쓰거나 추가합니다. 비워 둔 UTM 항목은 링크에서 제거됩니다.</p></details>
+<details><summary>내부 링크에도 UTM 을 붙여도 되나요?</summary><p>권장하지 않습니다. 사이트 안의 링크에 UTM 을 붙이면 세션이 새로 시작돼 원래 유입 경로가 덮어써집니다. 외부 채널 링크에만 쓰세요.</p></details>
+</section>
+<aside class="ad-slot" data-ad="bottom" aria-label="광고"><span>광고 슬롯 (하단) — AdSense</span><small>assets/config.js 에서 연결</small></aside>
+<aside class="aff-slot" data-aff="1" aria-label="제휴 배너"><span>제휴 배너 슬롯 #2</span><small>assets/config.js 의 affiliate 에서 연결</small></aside>
+<h2>다른 무료 도구</h2><ul class="related"><li><a href="json-csv-converter.html">JSON ↔ CSV 변환기<small>데이터 변환</small></a></li><li><a href="json-schema-generator.html">JSON Schema 생성기<small>데이터 변환</small></a></li><li><a href="cron-expression-explainer.html">Cron 표현식 해석기<small>개발 유틸</small></a></li><li><a href="regex-tester.html">정규식 테스터<small>개발 유틸</small></a></li><li><a href="jwt-decoder.html">JWT 디코더<small>인코딩·보안</small></a></li><li><a href="base64-url-encoder.html">Base64 · URL · HTML 인코더<small>인코딩·보안</small></a></li><li><a href="markdown-table-converter.html">Markdown 표 변환기<small>데이터 변환</small></a></li><li><a href="yaml-json-converter.html">YAML ↔ JSON 변환기<small>데이터 변환</small></a></li><li><a href="text-json-diff.html">텍스트·JSON Diff 비교<small>텍스트 도구</small></a></li><li><a href="uuid-ulid-generator.html">UUID · ULID · NanoID 생성기<small>개발 유틸</small></a></li><li><a href="curl-to-code.html">cURL → fetch / requests 변환기<small>개발 유틸</small></a></li></ul>
+</main>
+<div class="wrap"><footer><p>모든 계산은 브라우저 안에서만 실행되며 입력 데이터는 서버로 전송되지 않습니다. · <a href="index.html">전체 도구 허브</a> · 마지막 갱신 2026-12-12</p></footer></div>
+<script src="assets/config.js"></script><script src="assets/lib.js"></script><script src="assets/site.js"></script>
+<script>
+(function(){
+var $=Site.$, D=DevLib;
+function run(){
+  var m=$('#msg'); var u=$('#url').value.trim();
+  if(!u){ $('#out').value=''; $('#tbl tbody').innerHTML=''; Site.msg(m,''); return; }
+  try{
+    if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(u)) u='https://'+u;
+    var out=D.buildUtm(u,{source:$('#source').value,medium:$('#medium').value,campaign:$('#campaign').value,term:$('#term').value,content:$('#content').value,id:$('#uid').value},{lowercase:$('#lc').checked,dashSpaces:$('#ds').checked});
+    $('#out').value=out; var miss=['source','medium','campaign'].filter(function(k){return !$('#'+k).value.trim()});
+    Site.msg(m,miss.length?('필수 항목 비어 있음: utm_'+miss.join(', utm_')+' (GA4 권장)'):'생성 완료','ok');
+    var p=D.parseUrl(out); $('#tbl tbody').innerHTML=p.params.map(function(kv){ return '<tr><td>'+Site.esc(kv[0])+'</td><td>'+Site.esc(kv[1])+'</td></tr>'; }).join('')||'<tr><td colspan="2">쿼리 없음</td></tr>';
+    $('#meta').textContent='기본 주소: '+p.base+(p.hash?'  ·  해시: '+p.hash:'');
+  }catch(e){ Site.msg(m,'URL 오류: '+e.message,'err'); $('#out').value=''; $('#tbl tbody').innerHTML=''; }
+}
+Site.$$('input').forEach(function(i){ i.oninput=Site.debounce(run,120); i.onchange=run; }); run();
+})();
+</script>
+</body>
+</html>
